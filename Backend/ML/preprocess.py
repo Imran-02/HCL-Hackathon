@@ -16,7 +16,6 @@ def prepare_data():
     df = df.drop_duplicates()
 
     # Conflicting readings  mark them, then average them into one row
-
     df["is_conflict"] = df.duplicated(["machine_id", "timestamp"], keep=False).astype(int)
     keys = ["machine_id", "timestamp", "plant", "machine_type", "age_years", "business_criticality"]
     df = df.groupby(keys, as_index=False)[SENSORS + ["is_conflict"]].mean()

@@ -7,6 +7,7 @@ import pandas as pd
 ML_DIR = Path(__file__).resolve().parent
 DATA_FILE = ML_DIR.parent / "data" / "01_machine_sensor_history.csv"
 MODEL_FILE = ML_DIR / "model.pkl"
+sys.path.append(str(ML_DIR))
 
 SENSORS = ["temperature_c", "vibration_mm_s", "pressure_psi", "rpm", "motor_current_a", "load_fraction"]
 Z_COLUMNS = [s + "_z" for s in SENSORS]
@@ -59,10 +60,11 @@ def find_unusual(df):
 # predict risk with the trained model or a simple rule if the model is not ready
 def predict_risk(df):
     try:
-        bundle = joblib.load(MODEL_FILE)                 # saved by train.py
-        from preprocess import build_features            # written by teammate in preprocess.py
-        features = build_features(df)                    # must return one row per row of df
-        df["risk"] = bundle["model"].predict_proba(features[bundle["features"]])[:, 1]
+        model = joblib.load(MODEL_FILE)                 # saved by train.py
+        from preprocess import prepare_data            # written by teammate in preprocess.py
+        prepared, features = prepare_data()                    # must return one row per row of df
+        prepared["risk"] = model.predict_proba(prepared[features])[:, 1]
+        df = df.merge(prepared[["machine_id", "timestamp", "risk"]], on=["machine_id", "timestamp"], how="left")
         print("Risk calculated with the trained model\n")
     except Exception as e:
         print(f"Model not ready ({e}) -> using simple rule instead\n")
