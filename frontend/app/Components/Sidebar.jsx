@@ -18,7 +18,7 @@ const menu = [
   { name: "Factory Overview", path: "/", icon: LayoutDashboard },
   { name: "Machine Intelligence", path: "/machines", icon: Activity },
   { name: "AI Investigation", path: "/investigation", icon: BrainCircuit },
-  { name: "Maintenance Planner", path: "/maintenance", icon: CalendarDays },
+  { name: "Maintenance Planner", path: "/maintainence", icon: CalendarDays },
   { name: "What-If Simulator", path: "/simulator", icon: SlidersHorizontal },
   { name: "Decision History", path: "/history", icon: History },
 ];

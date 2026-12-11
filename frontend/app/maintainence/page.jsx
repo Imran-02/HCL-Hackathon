@@ -1,4 +1,4 @@
-export default function Maintenance() {
+export default function maintainence() {
   return (
     <div>
       <h1 className="text-2xl font-bold">Maintenance Planner</h1>
