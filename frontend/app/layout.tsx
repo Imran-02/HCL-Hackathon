@@ -1,5 +1,5 @@
 import "./globals.css";
-// import Sidebar from "@/components/Sidebar";
+import Sidebar from "./Components/Sidebar";
 import Navbar from "./Components/Navbar";
 
 export default function RootLayout({
@@ -11,7 +11,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-gray-50">
         <div className="flex min-h-screen">
-          {/* <Sidebar /> */}
+          <Sidebar />
 
           <main className="flex-1 min-w-0">
             <Navbar />
