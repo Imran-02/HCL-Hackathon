@@ -6,20 +6,10 @@ from sklearn.metrics import confusion_matrix, precision_score, recall_score
 from preprocess import prepare_data
 
 # data after preprocessing
-data = prepare_data()
+data, FEATURES = prepare_data()
 
 # features are the values the model will use to predict, label is what we want to predict
-FEATURES = [
-    "temperature_c",
-    "vibration_mm_s",
-    "pressure_psi",
-    "rpm",
-    "motor_current_a",
-    "load_fraction",
-    "age_years",
-    "criticality_score",
-]
-LABEL = "failure_soon"
+LABEL = "fail_next_7d"
 
 # split by date
 train = data[data["timestamp"] < "2026-09-01"]
